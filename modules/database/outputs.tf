@@ -1,0 +1,25 @@
+output "sql_server_name" {
+  description = "Name of the SQL Server"
+  value       = azurerm_mssql_server.main.name
+}
+
+output "sql_server_fqdn" {
+  description = "Fully qualified domain name of the SQL Server"
+  value       = azurerm_mssql_server.main.fully_qualified_domain_name
+}
+
+output "database_name" {
+  description = "Name of the database"
+  value       = azurerm_mssql_database.main.name
+}
+
+output "sql_admin_login" {
+  description = "Admin login for SQL Server"
+  value       = azurerm_mssql_server.main.administrator_login
+}
+
+output "sql_admin_password" {
+  description = "Admin password for SQL Server"
+  value       = random_password.sql_admin.result
+  sensitive   = true
+}
